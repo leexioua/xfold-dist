@@ -6,181 +6,116 @@
 	<title>xfold-cmd ©leexioua</title>
 	<link rel="shortcut icon" href="./res/xfold-cmd.ico">
 	<style type="text/css">
-		div {
-			margin: 10px;
-		}
-
-		td {
-			padding: 0 10px;
-			font-size: small;
-		}
-
-		.btn-primary:hover {
-		    color: #fff;
-		    background-color: #286090;
-		    border-color: #204d74;
-		}
-		.btn:hover, .btn:focus, .btn.focus {
-		    color: #333;
-		    text-decoration: none;
-		}
-		.btn-primary {
-		    color: #fff;
-		    background-color: #337ab7;
-		    border-color: #2e6da4;
-		}
-		.btn {
-		    display: block;
-		    padding: 6px 12px;
-		    margin-bottom: 0;
-		    font-size: 14px;
-		    font-weight: normal;
-		    line-height: 1.42857143;
-		    text-align: center;
-		    white-space: nowrap;
-		    vertical-align: middle;
-		    -ms-touch-action: manipulation;
-		    touch-action: manipulation;
-		    cursor: pointer;
-		    -webkit-user-select: none;
-		    -moz-user-select: none;
-		    -ms-user-select: none;
-		    user-select: none;
-		    background-image: none;
-		    border: 1px solid transparent;
-		    border-radius: 4px;
-		}
-		input, button, select, textarea {
-		    font-family: inherit;
-		    font-size: inherit;
-		    line-height: inherit;
-		}
-		button, html input[type="button"], input[type="reset"], input[type="submit"] {
-		    -webkit-appearance: button;
-		    cursor: pointer;
-		}
-		button, select {
-		    text-transform: none;
-		}
-		button {
-		    overflow: visible;
-		}
-		button, input, optgroup, select, textarea {
-		    margin: 0;
-		    font: inherit;
-		    color: inherit;
-		}
-		button {
-		    white-space: nowrap;
-		}
-		* {
-		    -webkit-box-sizing: border-box;
-		    -moz-box-sizing: border-box;
-		    box-sizing: border-box;
-		}
-
+		div {margin: 10px;}
+		td {padding: 0 10px;font-size: small;}
+		input, button, select, textarea {font-family: inherit;font-size: inherit;line-height: inherit;}
+		button, html input[type="button"], input[type="reset"], input[type="submit"] {-webkit-appearance: button;cursor: pointer;}
+		button, select {text-transform: none;}
+		button {overflow: visible;}
+		button, input, optgroup, select, textarea {margin: 0;font: inherit;color: inherit;}
+		button {white-space: nowrap;}
+		* {-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;}
+		.tips {font-size: 12px;font-weight: normal;color: gray;}
+		.desc {text-overflow: ellipsis;margin: 0px;overflow: hidden;white-space: nowrap;width: 200px;}
+		.btn-primary:hover {color: #fff;background-color: #286090;border-color: #204d74;}
+		.btn:hover, .btn:focus, .btn.focus {color: #333;text-decoration: none;}
+		.btn-primary {color: #fff;background-color: #337ab7;border-color: #2e6da4;}
+		.btn {display: block;padding: 6px 12px;margin-bottom: 0;font-size: 14px;font-weight: normal;line-height: 1.42857143;text-align: center;white-space: nowrap;vertical-align: middle;-ms-touch-action: manipulation;touch-action: manipulation;cursor: pointer;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;user-select: none;background-image: none;border: 1px solid transparent;border-radius: 4px;}
 	</style>
+	<script type="text/javascript" src="xfold-cmds-def.js"></script>
 	<script type="text/javascript">
-		var mycmds = {
-			"b": "bing",
-			"bi": "bingimg",
-			"d": "douban",
-			"db": "douban",
-			"e": "eu",
-			"en": "eu",
-			"fanyi": "deepl",
-			"lrc": "lrcb",
-			"mm": "markmap",
-			"mm2": "markmap2",
-			"o": "run",
-			"open": "run",
-			"r": "run",
-			"song": "hifini",
-			"trans": "deepl",
-			"vo": "forvo",
-			"wk": "wiki",
-			"y": "youtube",
-			"yg": "ygen",
-			"you": "youtube",
-			"z": "zhihu",
-			"zh": "zhihu",
+		var my_cmds = {
 
-			"gb": "b {%p};g {%p}",
-			"bg": "g {%p};b {%p}",
-			"lrc": "b {%p}+歌词;g {%p}+歌词",
+			"b":["baidu","百度搜索"],
+			"bi":["bimg","百度图片搜索"],
+			"d":["douban","豆瓣搜索"],
+			"db":["douban","豆瓣搜索"],
+			"e":["eudic://peek/{%p}","欧路词典搜索"],
+			"en":["eudic://peek/{%p}","欧路词典搜索"],
+			"fanyi":["deepl","DEEPL翻译"],
+			"fy":["deepl","DEEPL翻译"],
+			"lrc":["lrcb","歌词搜索-BING"],
+			"open":["run","打开/运行"],
+			"o":["run","打开/运行"],
+			"r":["run","打开/运行"],
+			"song":["hifiti","HIFITI歌曲搜索"],
+			"trans":["deepl","DEEPL翻译"],
+			"vo":["forvo","FORVO发音搜索"],
+			"wk":["wiki","WIKI搜索"],
+			"y":["youtube","YOUTUBE搜索"],
+			"yg":["ygen","Youglish搜索-英文"],
+			"you":["youtube","YOUTUBE搜索"],
+			"z":["zhihu","知乎搜索"],
+			"zh":["zhihu","知乎搜索"],
 
-			"amapn": "amap 南京 {%p}",
-			"arch": "bi architecture of {%p}",
-			"bmapn": "bmap 南京{%p}",
-			"diff": "b difference between {%p}",
-			"diffz": "bing {%p}的区别",
-			"lrcb": "b {%p}+歌词",
-			"lrcg": "g {%p}+歌词",
-			"ori": "b name origin of {%p}",
-			"qs": "b {%p} quick start",
-			"qsz": "b {%p} 快速入门",
-			"std": "b what does {%p} stand for",
-			"webui": "bi Web User Interface of {%p}",
+			"== 4 ==":[],
 
-			"eu": "eudic://dict/{%p}",
-			"zha": "zhihu://search?q={%p}",
-			"tba": "taobao://s.taobao.com?q={%p}",
-			"pdda": "pinduoduo://com.xunmeng.pinduoduo/search_result.html?search_key={%p}",
-			"jda": "openjd://virtual?params=%7B%22des%22%3A%22productList%22%2C%22keyWord%22%3A%22{%p:urlen}%22%2C%22from%22%3A%22search%22%2C%22category%22%3A%22jump%22%7D",
+			"gb":["b {%p};g {%p}"],
+			"bg":["g {%p};b {%p}"],
+			"lrcbg":["b {%p}+歌词;g {%p}+歌词"],
+			"amapn":["amap 南京 {%p}"],
+			"arch":["bi architecture of {%p}"],
+			"bmapn":["bmap 南京{%p}"],
+			"diff":["b difference between {%p}"],
+			"diffz":["bing {%p}的区别"],
+			"lrcb":["b {%p}+歌词"],
+			"lrcg":["g {%p}+歌词"],
+			"ori":["b name origin of {%p}"],
+			"qs":["b {%p} quick start"],
+			"qsz":["b {%p} 快速入门"],
+			"std":["b what does {%p} stand for"],
+			"webui":["bi Web User Interface of {%p}"],
 
-			"run": "./xmd.html?cmd={%p}",
 
-			"actions": "./markmap/actions.html",
-			"anytxt": "http://www.leexioua.top:39921/",
-			"arian": "http://www.leexioua.top:51009/ariang/#!/new",
-			"ariat": "http://www.leexioua.top:51009/ariang/#!/new/task?url={%p:base64}",
-			"baiduimg": "https://image.baidu.com/search/index?word={%p}",
-			"evf": "http://www.leexioua.top:31080/?search={%p}",
-			"ip": "./ip.html",
-			"mad": "https://mad.firstmark.com/",
-			"markmap": "./markmap.html",
-			"markmap2": "./markmap/markmap.html",
-			"nym": "https://www.allacronyms.com/",
-			"plan": "./markmap/plan.html",
-			"pn": "https://www.pronouncenames.com/search?name={%p}",
-			"qi": ".",
-			"yb": "https://yabook.org/",
+			"== 7 ==":[],
+			"xmd":["xmd:{%p}","运行xfold本地命令-cmdline"],
+			"gox":["xmd:{%p}","运行xfold本地命令-cmdline"],
+			"x":["x:{%p}","运行xfold_cmds命令-cmdline"],
 
+			"== 7a ==":[],
 
 			// from xfold*.ini
-			"amap": "https://ditu.amap.com/search?query={%p}",
-			"baidu": "https://www.baidu.com/s?wd={%p}",
-			"baike": "https://baike.baidu.com/search?word={%p}",
-			"bay": "https://thehiddenbay.com/search/{%p}",
-			"bili": "https://search.bilibili.com/all?keyword={%p}",
-			"bimg": "https://image.baidu.com/search/index?word={%p}",
-			"bing": "https://cn.bing.com/search?q={%p}",
-			"bingimg": "https://www.bing.com/images/search?q={%p}",
-			"bk": "https://baike.baidu.com/search?word={%p}",
-			"bmap": "https://map.baidu.com/?newmap=1&ie=utf-8&s=s&wd={%p}",
-			"book": "https://search.douban.com/book/subject_search?search_text={%p}",
-			"deepl": "https://www.deepl.com/translator#en/zh/{%p}",
-			"dida365": "https://dida365.com/webapp",
-			"douban": "https://www.douban.com/search?q={%p}",
-			"forvo": "https://forvo.com/search/{%p}",
-			"g": "https://www.google.com/search?q={%p}",
-			"gh": "https://github.com/search?q={%p}",
-			"gi": "https://www.google.com/search?q={%p}&tbm=isch",
-			"github": "https://github.com/search?q={%p}",
-			"gmap": "https://maps.google.com/maps?q={%p}&um=1",
-			"hifini": "https://www.hifini.com/search-{%p}.htm",
-			"jd": "https://search.jd.com/Search?keyword={%p}",
-			"libgen": "https://libgen.is/search.php?req={%p}",
-			"map": "https://ditu.amap.com/search?query={%p}",
-			"movie": "https://search.douban.com/movie/subject_search?search_text={%p}&cat=1002",
-			"olt": "https://www.oxfordlearnersdictionaries.com/definition/english/{%p}",
-			"translate": "https://www.deepl.com/translator#en/zh/{%p}",
-			"wiki": "https	://en.wikipedia.org/wiki/{%p}",
-			"wx": "https://weixin.sogou.com/weixin?type=2&query={%p}",
-			"ygen": "https://youglish.com/pronounce/{%p}/english?",
-			"youdao": "https://youdao.com/result?lang=en&word={%p}",
-			"youtube": "https://www.youtube.com/results?search_query={%p}",
-			"zhihu": "https://www.zhihu.com/search?type=content&q={%p}"
+			"bk":["baike","百度百科搜索"],
+			"gh":["github","GitHub搜索"],
+			"map":["amap","高德地图搜索"],
+
+			"amap":["https://ditu.amap.com/search?query={%p}","高德地图搜索"],
+			"bmap":["https://map.baidu.com/?newmap=1&ie=utf-8&s=s&wd={%p}","百度地图搜索"],
+			"gmap":["https://maps.google.com/maps?q={%p}&um=1","谷歌地图搜索"],
+			"amapn":["https://ditu.amap.com/search?query=南京 {%p}","高德地图搜索南京"],
+			"bmapn":["https://map.baidu.com/?newmap=1&ie=utf-8&s=s&wd=南京 {%p}","百度地图搜索南京"],
+			
+			"g":["https://www.google.com/search?q={%p}","谷歌搜索"],
+			"bing":["https://cn.bing.com/search?q={%p}","BING搜索"],
+			"baidu":["https://www.baidu.com/s?wd={%p}","百度搜索"],
+
+			"gi":["https://www.google.com/search?q={%p}&tbm=isch","谷歌图片搜索"],
+			"bimg":["https://image.baidu.com/search/index?word={%p}","百度图片搜索"],
+			"bingimg":["https://www.bing.com/images/search?q={%p}","BING图片搜索"],
+
+			"baike":["https://baike.baidu.com/search?word={%p}","百度百科搜索"],
+			"bay":["https://thehiddenbay.com/search/{%p}","BAY资源搜索"],
+			"bili":["https://search.bilibili.com/all?keyword={%p}","哔站搜索"],
+			"book":["https://search.douban.com/book/subject_search?search_text={%p}","豆瓣图书搜索"],
+			"deepl":["https://www.deepl.com/translator#en/zh/{%p}","DEEPL翻译"],
+			"dida365":["https://dida365.com/webapp","滴答笔记"],
+			"douban":["https://www.douban.com/search?q={%p}","豆瓣搜索"],
+			"forvo":["https://forvo.com/search/{%p}","FORVO发音搜索"],
+			"github":["https://github.com/search?q={%p}","GitHub搜索"],
+			"hifiti":["https://www.hifiti.com/search-{%p}.htm","HIFITI歌曲搜索"],
+			"jd":["https://search.jd.com/Search?keyword={%p}","京东搜索"],
+			"libgen":["https://libgen.la/index.php?req={%p}","libgen搜索"],
+			"libgen2":["https://libgen.bz/index.php?req={%p}","libgen2搜索"],
+			"libgen3":["https://libgen.vg/index.php?req={%p}","libgen3搜索"],
+			"movie":["https://search.douban.com/movie/subject_search?search_text={%p}&cat=1002","豆瓣影视搜索"],
+			"olt":["https://www.oxfordlearnersdictionaries.com/definition/english/{%p}","OLT词典搜索"],
+			"translate":["https://www.deepl.com/translator#en/zh/{%p}","DEEPL翻译"],
+			"wiki":["https://en.wikipedia.org/wiki/{%p}","WIKI搜索"],
+			"wx":["https://weixin.sogou.com/weixin?type=2&query={%p}","微信公众号文章搜索"],
+			"ygen":["https://youglish.com/pronounce/{%p}/english?","Youglish搜索-英文"],
+			"youdao":["https://youdao.com/result?lang=en&word={%p}","有道搜索"],
+			"youtube":["https://www.youtube.com/results?search_query={%p}","YOUTUBE搜索"],
+			"zhihu":["https://www.zhihu.com/search?type=content&q={%p}","知乎搜索"]
 		}
 
 		function xfoldCmd() {
@@ -188,16 +123,16 @@
 			xfoldCmdlineRun(cmdline)
 		}
 
-		function xfoldCmdlineRun(cmdline) {
+		function xfoldCmdlineRun(cmdline,context=my_cmds,newWin=true) {
 			if(cmdline) {
 
 				// 支持多个命令
 				if(cmdline.indexOf(";")>=0) {
 					cmds = cmdline.split(";")
 					for (var i = 0; i < cmds.length; i++) {
-						xfoldCmdlineRun(cmds[i])
+						xfoldCmdlineRun(cmds[i],context,newWin)
 					}
-					return;
+					return
 				}
 
 				// const re = /(.+)\.(\w+)(\s+)?$/
@@ -212,19 +147,8 @@
 					param = pos>0?cmdline.substring(pos+1).trim():""				
 				}
 
-				if(cmd&&mycmds[cmd]) {
-					acmd = mycmds[cmd]
-					if(acmd.indexOf("{%p}")>=0 || acmd.indexOf("{p}")>=0) { //参数占位标识
-						acmd = acmd.replaceAll("{%p}",param)
-						acmd = acmd.replaceAll("{p}",param)						
-					} else { //没有参数占位标识
-						if(param) {
-							if(acmd.indexOf("http")==0&&acmd.lastIndexOf("=")==acmd.length-1) //省略占位 https://www.baidu.com/s?wd=
-								acmd += param
-							else //e table 别名 省略参数占位标识
-								acmd += " " + param
-						}
-					}
+				if(cmd&&context[cmd]) {
+					acmd = context[cmd][0]
 
 					try {
 						acmd = acmd.replaceAll("{%p:urlen}",window.encodeURIComponent(param))
@@ -239,17 +163,48 @@
 						acmd = acmd.replaceAll("{%p:base64}","")
 						acmd = acmd.replaceAll("{p:base64}","")
 					}
+					acmd = acmd.replace(/{%?p:[^\}]+}/, "{%p}") // 其它未处理的扩展 {%p:xxx} -> {%p}
+
+					if(acmd.indexOf("{%p}")>=0 || acmd.indexOf("{p}")>=0) { //参数占位标识
+						acmd = acmd.replaceAll("{%p}",param)
+						acmd = acmd.replaceAll("{p}",param)						
+					} else { //没有参数占位标识
+						if(param) {
+							if(acmd.indexOf("http")==0&&acmd.lastIndexOf("=")==acmd.length-1) //省略占位 https://www.baidu.com/s?wd=
+								acmd += param
+							else //e table 别名 省略参数占位标识
+								acmd += " " + param
+						}
+					}
 
 					// alert(acmd)
-                    if(/^\w+:\/\//.test(acmd) || /^[.\/]/.test(acmd))
-						window.open(acmd,"_blank")
-					else
-						xfoldCmdlineRun(acmd)
-				} else { //如果未指定命令 使用 "b xx" 搜索
-					xfoldCmdlineRun("b " + cmdline)
+					if(cmd=="run" || /^\w+:\/\//.test(acmd) || /^[.\/]/.test(acmd)) {
+						if(newWin)
+							window.open(acmd,"_blank")
+						else
+							window.location.href = acmd
+					} else
+						xfoldCmdlineRun(acmd,context,newWin)
+				} else {
+					if(cmdline.startsWith("xmd:")) // 调用xfold.ahk本地运行
+						window.open(cmdline,"_blank")
+					else if(cmdline.startsWith("x:")) // 使用xfold-cmds命令运行
+						xfoldCmdlineRun(cmdline.replace(/^x:/gi,""),xfold_cmds,newWin)
+					else // 如果未指定命令 使用 "b xx" 搜索
+						xfoldCmdlineRun("b " + cmdline,my_cmds,newWin)
 				}
 			}
 		}
+
+		// <!-- xfold.html?cmd=xxx -->
+		document.addEventListener('DOMContentLoaded', (event) => {
+			const searchParams = new URLSearchParams(window.location.search)
+			if(searchParams.has("xcmd")) {
+				xfoldCmdlineRun(searchParams.get("xcmd"),xfold_cmds,false)
+			} else if(searchParams.has("cmd")) {
+				xfoldCmdlineRun(searchParams.get("cmd"),my_cmds,false)
+			}
+		})
 
 		window.onload = (event) => {
 			input = document.getElementById("cmdline")
@@ -257,20 +212,46 @@
 
 			tips = document.getElementById("tips")
 
-			for (key in mycmds) {
+			for (key in my_cmds) {
+				// 分组插入分隔跳出 == 1 ==
+				if (key && key.startsWith("==")) {
+					hr = document.createElement("hr")
+					tips.appendChild(hr)
+					continue
+				}
+				
 				tr = document.createElement("tr")
 
+				// 命令
 				tdkey = document.createElement("td")
 				tdkey.style = "font-weight: bold"
 				txtkey = document.createTextNode(key)
-				tdkey.appendChild(txtkey);
-
-				tdcmd = document.createElement("td")
-				cmdkey = document.createTextNode(mycmds[key])
-				tdcmd.appendChild(cmdkey);
-
+				tdkey.appendChild(txtkey)
+				tdkey.onclick = function(){
+						xfoldCmdlineRun(this.innerText)
+					}
 				tr.appendChild(tdkey)
+
+				// 命令描述
+				// descText = my_cmds[key][1]||""
+				descText = my_cmds[key][1]||key
+				tddesc = document.createElement("td")
+				tddesc.style = "color:gray;font-style:italic"
+				divdesc = document.createElement("div")
+				divdesc.className = "desc"
+				desckey = document.createTextNode(descText)
+				divdesc.title = descText
+				divdesc.appendChild(desckey)
+				tddesc.appendChild(divdesc)
+				tr.appendChild(tddesc)
+
+				// 命令行
+				cmdText = my_cmds[key][0]||""
+				tdcmd = document.createElement("td")
+				cmdkey = document.createTextNode(cmdText)
+				tdcmd.appendChild(cmdkey)
 				tr.appendChild(tdcmd)
+
 				tips.appendChild(tr)
 			}
 		}
@@ -282,35 +263,45 @@
 		}
 
 		function getWordAtPoint(x, y) {
-		    if (document.caretRangeFromPoint) {
-		        var range = document.caretRangeFromPoint(x, y);
-		        var textNode = range.startContainer;
-		        var text = textNode.data;
-		        var position = range.startOffset;
+			if (document.caretRangeFromPoint) {
+				var range = document.caretRangeFromPoint(x, y)
+				var textNode = range.startContainer
+				var text = textNode.data
+				var position = range.startOffset
 
-		        // 向前和向后扫描，直到找到单词的边界
-		        var start = position, end = position;
-		        while (start > 0 && /\S/.test(text[start - 1])) {
-		            start--;
-		        }
-		        while (end < text.length && /\S/.test(text[end])) {
-		            end++;
-		        }
+				// 向前和向后扫描，直到找到单词的边界
+				var start = position, end = position
+				while (start > 0 && /\S/.test(text[start - 1])) {
+					start--
+				}
+				while (end < text.length && /\S/.test(text[end])) {
+					end++
+				}
 
-		        return text.substring(start, end);
-		    }
-		    return null;
+				return text.substring(start, end)
+			}
+			return null
+		}
+
+		function copytxt(str) {
+			const textarea = document.createElement("textarea")
+			const container = document.querySelector("body")
+			container.appendChild(textarea)
+			textarea.value = str
+			textarea.select()
+			document.execCommand("copy")
+			container.removeChild(textarea)
 		}
 	</script>
 </head>
 <body>
 	<div>
-		<input id="cmdline" size="10" type="text" autofocus="autofocus" onfocus="this.select()" class="form-control" placeholder="在此输入命令行，例如：g table 或者 table.g，点击“搜索”按钮" style="min-width: 500px; min-height: 38px; max-width: 800px; max-height: 38px; display: block; width: 550px">
+		<input id="cmdline" size="10" type="text" autofocus="autofocus" onfocus="this.select()" class="form-control" placeholder="在此输入命令行，例如：g table 或者 table.g，点击“执行”按钮" style="min-width: 500px; min-height: 38px; max-width: 800px; max-height: 38px; display: block; width: 550px">
 	</div>
 	<div >
-		<button type="button" onclick="xfoldCmd()" class="btn btn-primary with-label" style="min-width: 100px; min-height: 38px; max-width: 180px; max-height: 38px; display: block; box-sizing: border-box">搜索</button>
+		<button type="button" onclick="xfoldCmd()" class="btn btn-primary with-label" style="min-width: 100px; min-height: 38px; max-width: 180px; max-height: 38px; display: block; box-sizing: border-box">执行</button>
 	</div>
-	<div><h3>命令参考：</h3></div>
+	<div><h3>命令参考：<span class="tips">点击命令可执行 <a href="xmd:a {s:ev@path:share \xfold.html}" target="_blank">[edit]</a></span></h3></div>
 	<table id="tips">
 	</table>
 </body>

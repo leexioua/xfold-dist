@@ -4,5 +4,7 @@
 LButton+F12 => winTopToggle	;置顶窗口切换
 LButton+u => hide			;隐藏当前窗口
 
+LButton+LShift => toggleCmd(hidewin,hide,unhide)	;隐藏当前窗口/显示最近隐藏-切换
+
 LButton+c c => winsize(0.9)	;还原当前窗口-居中90%
 LButton+m m => winmax		;最大化当前窗口

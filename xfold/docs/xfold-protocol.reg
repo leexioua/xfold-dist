@@ -45,9 +45,27 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Security]
 "DisableHyperlinkWarning"=dword:00000001
 
+; chrome://settings/content/popups
+; chrome://settings/handlers
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome]
 "ExternalProtocolDialogShowAlwaysOpenCheckbox"=dword:00000001
 "AutoLaunchProtocolsFromOrigins"="[{\"allowed_origins\": [\"*\",\"http://www.leexioua.top:18888/\"], \"protocol\": \"xmd\"}]"
+"DoNotSilentlyBlockProtocolsFromOrigins"="[{\"allowed_origins\": [\"*\",\"http://www.leexioua.top:18888/\"], \"protocol\": \"xmd\"}]"
 
-; chrome://settings/content/popups
-; chrome://settings/handlers
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\URLWhitelist]
+"3"="xmd://*"
+"4"="xfold://*"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"ExternalProtocolDialogShowAlwaysOpenCheckbox"=dword:00000001
+"AutoLaunchProtocolsFromOrigins"="[{\"allowed_origins\": [\"*\",\"http://www.leexioua.top:18888/\"], \"protocol\": \"xmd\"}]"
+"DoNotSilentlyBlockProtocolsFromOrigins"="[{\"allowed_origins\": [\"*\",\"http://www.leexioua.top:18888/\"], \"protocol\": \"xmd\"}]"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\URLWhitelist]
+"3"="xmd://*"
+"4"="xfold://*"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\WebView2]
+"ExternalProtocolDialogShowAlwaysOpenCheckbox"=dword:00000001
+"AutoLaunchProtocolsFromOrigins"="[{\"allowed_origins\": [\"*\",\"http://www.leexioua.top:18888/\"], \"protocol\": \"xmd\"}]"
+"DoNotSilentlyBlockProtocolsFromOrigins"="[{\"allowed_origins\": [\"*\",\"http://www.leexioua.top:18888/\"], \"protocol\": \"xmd\"}]"
